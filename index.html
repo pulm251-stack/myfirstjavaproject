@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discovery Platform - Universities, Schools, Tourism & Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-compass"></i>
+                <span>Discovery Platform</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#universities" class="nav-link">Universities</a></li>
+                <li><a href="#schools" class="nav-link">Schools</a></li>
+                <li><a href="#tourism" class="nav-link">Tourism</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#marketplace" class="nav-link">Marketplace</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Everything You Need</h1>
+            <p class="hero-subtitle">Universities, Schools, Tourist Destinations, Events & More</p>
+            <div class="hero-search">
+                <input type="text" id="heroSearch" placeholder="Search for universities, schools, hotels, events...">
+                <button class="btn btn-primary" id="heroSearchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div class="hero-categories">
+                <button class="category-btn" data-category="universities">
+                    <i class="fas fa-graduation-cap"></i> Universities
+                </button>
+                <button class="category-btn" data-category="schools">
+                    <i class="fas fa-school"></i> Schools
+                </button>
+                <button class="category-btn" data-category="tourism">
+                    <i class="fas fa-map-marked-alt"></i> Tourism
+                </button>
+                <button class="category-btn" data-category="events">
+                    <i class="fas fa-calendar-alt"></i> Events
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universities Section -->
+    <section id="universities" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Universities
+                </h2>
+                <p class="section-subtitle">Explore universities, their programs, and tuition fees</p>
+            </div>
+            
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="universitySearch" placeholder="Search universities...">
+                <select class="filter-select" id="programFilter">
+                    <option value="">All Programs</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="medicine">Medicine</option>
+                    <option value="business">Business</option>
+                    <option value="arts">Arts</option>
+                    <option value="science">Science</option>
+                </select>
+                <select class="filter-select" id="tuitionFilter">
+                    <option value="">All Fees</option>
+                    <option value="low">Under $10,000</option>
+                    <option value="medium">$10,000 - $30,000</option>
+                    <option value="high">Over $30,000</option>
+                </select>
+            </div>
+
+            <div class="cards-grid" id="universitiesGrid">
+                <!-- Universities will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Schools Section -->
+    <section id="schools" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-school"></i> Secondary Schools
+                </h2>
+                <p class="section-subtitle">Find secondary schools, courses, and locations</p>
+            </div>
+            
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="schoolSearch" placeholder="Search schools...">
+                <select class="filter-select" id="locationFilter">
+                    <option value="">All Locations</option>
+                    <option value="north">North Region</option>
+                    <option value="south">South Region</option>
+                    <option value="east">East Region</option>
+                    <option value="west">West Region</option>
+                </select>
+                <select class="filter-select" id="courseFilter">
+                    <option value="">All Courses</option>
+                    <option value="science">Science</option>
+                    <option value="arts">Arts</option>
+                    <option value="commerce">Commerce</option>
+                </select>
+            </div>
+
+            <div class="cards-grid" id="schoolsGrid">
+                <!-- Schools will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourism Section -->
+    <section id="tourism" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marked-alt"></i> Tourism & Hotels
+                </h2>
+                <p class="section-subtitle">Discover places to visit, hotels, and their prices</p>
+            </div>
+            
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="tourismSearch" placeholder="Search destinations, hotels...">
+                <select class="filter-select" id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="hotel">Hotels</option>
+                    <option value="attraction">Attractions</option>
+                    <option value="restaurant">Restaurants</option>
+                </select>
+                <select class="filter-select" id="priceFilter">
+                    <option value="">All Prices</option>
+                    <option value="budget">Budget ($)</option>
+                    <option value="moderate">Moderate ($$)</option>
+                    <option value="luxury">Luxury ($$$)</option>
+                </select>
+            </div>
+
+            <div class="cards-grid" id="tourismGrid">
+                <!-- Tourism items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i> Events & Parties
+                </h2>
+                <p class="section-subtitle">Discover upcoming events, parties, and gatherings</p>
+            </div>
+            
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="eventSearch" placeholder="Search events...">
+                <select class="filter-select" id="eventTypeFilter">
+                    <option value="">All Events</option>
+                    <option value="party">Parties</option>
+                    <option value="concert">Concerts</option>
+                    <option value="festival">Festivals</option>
+                    <option value="conference">Conferences</option>
+                </select>
+                <select class="filter-select" id="dateFilter">
+                    <option value="">All Dates</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+            </div>
+
+            <div class="cards-grid" id="eventsGrid">
+                <!-- Events will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-store"></i> Marketplace
+                </h2>
+                <p class="section-subtitle">Advertise your products and discover local businesses</p>
+            </div>
+            
+            <div class="marketplace-actions">
+                <button class="btn btn-primary" id="addListingBtn">
+                    <i class="fas fa-plus"></i> Add Your Listing
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="marketplaceSearch" placeholder="Search products, services...">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="products">Products</option>
+                    <option value="services">Services</option>
+                    <option value="real-estate">Real Estate</option>
+                    <option value="vehicles">Vehicles</option>
+                </select>
+            </div>
+
+            <div class="cards-grid" id="marketplaceGrid">
+                <!-- Marketplace items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Discovery Platform</h3>
+                    <p>Your one-stop destination for discovering universities, schools, tourism, events, and local businesses.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#universities">Universities</a></li>
+                        <li><a href="#schools">Schools</a></li>
+                        <li><a href="#tourism">Tourism</a></li>
+                        <li><a href="#events">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@discoveryplatform.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Discovery Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Details -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Listing -->
+    <div id="addListingModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Add New Listing</h2>
+            <form id="addListingForm">
+                <div class="form-group">
+                    <label for="listingTitle">Title</label>
+                    <input type="text" id="listingTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="listingCategory">Category</label>
+                    <select id="listingCategory" required>
+                        <option value="products">Products</option>
+                        <option value="services">Services</option>
+                        <option value="real-estate">Real Estate</option>
+                        <option value="vehicles">Vehicles</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="listingDescription">Description</label>
+                    <textarea id="listingDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="listingPrice">Price</label>
+                    <input type="text" id="listingPrice" required>
+                </div>
+                <div class="form-group">
+                    <label for="listingContact">Contact</label>
+                    <input type="text" id="listingContact" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
